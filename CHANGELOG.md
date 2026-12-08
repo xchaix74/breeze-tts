@@ -75,3 +75,14 @@ All entries in English. Chat in Bahasa Melayu Malaysia. Code, comments, logs, AP
 - Owner base commit `a43d19e`: fix(models): normalize stored depth decoder warmup batches (#33).
 - Previous owner commits: `daa6cb2`, `6eba901`.
 - `std/` matches owner GH commit `a43d19e`, `git status` clean before STD changes.
+
+## [0.1.1] - 2026-12-08 - Image Name Correction
+
+### Fixed
+- Image name corrected: `breeze-tts-std:std` (WRONG) -> `xchaix74/breeze-tts:std` (CORRECT).
+- Root cause: followed old wrong pattern in central DC (`melotts-tts-std:std`, `dia2-tts-std:std`, `piper-std:std`, `flockspeech-std:std`). Correct pattern is image name = project name, tag = variant, e.g. `vosk:std`, `xchaix74/supertonic:std`.
+- Naming rule now enforced: image = `breeze-tts`, tag = `std` / `1.0.0` / `latest`. Service / container / router / Traefik path keep `-std` suffix as STD variant marker, e.g. service `breeze-tts-std`, container `breeze-tts-std`, path `/tts/breeze-tts-std`. Those are NOT image names.
+- Central DC fixed: `03-ai-heavy/docker-compose.yml`, backup `docker-compose.yml.bak.20261208-1845`, `image: breeze-tts-std:std` -> `image: xchaix74/breeze-tts:std`.
+- Removed wrong local images: `breeze-tts-std:std`, `breeze-tts-std:latest` (`1e560a53ea1c` stale). Kept correct: `breeze-tts:std` (`a0f35115c62f`).
+- DH re-pushed with correct name: `xchaix74/breeze-tts:std`, `:1.0.0`, `:latest`, all digest `sha256:a0f35115c62f9306042d4a64491bc734ad34272974b11f883ff5379b2fbfd642`. First DH push was interrupted with Ctrl-C, second push resumed remaining layers only, not full 10.1GB again.
+- GH repo name was already correct: `xchaix74/breeze-tts`. No GH repo rename needed. `CHANGELOG.md` had no `breeze-tts-std:std` as image name, verified with grep.
